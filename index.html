@@ -7,20 +7,21 @@
 <p style="color:white">Screen par tap karo, hero kudega</p>
 <script>
 let c=document.getElementById('g'),x=c.getContext('2d');
-let hero=new Image();hero.src='IMG-20261226-WAOO12.webp';
-let y=120,vy=0,obs=400,score=0;
-document.onclick=()=>{if(y==120)vy=-12};
+let hero=new Image();
+hero.src='https://tahirshahzad3367-commits.github.io/meri-game/IMG-20261226-WA0012.webp';
+let y=110,vy=0,obs=400,score=0;
+document.onclick=()=>{if(y==110)vy=-12};
 setInterval(()=>{
-vy+=1;y+=vy;if(y>120){y=120;vy=0}
+vy+=1;y+=vy;if(y>110){y=110;vy=0}
 obs-=5;if(obs<0){obs=400;score++}
 x.clearRect(0,0,400,200);
 x.fillStyle='green';x.fillRect(0,180,400,20);
-if(hero.complete&&hero.naturalWidth)x.drawImage(hero,50,y,40,60);
-else{x.fillStyle='brown';x.fillRect(50,y,40,60)}
+if(hero.complete&&hero.naturalWidth)x.drawImage(hero,40,y,50,70);
+else{x.fillStyle='brown';x.fillRect(40,y,50,70)}
 x.fillStyle='red';x.fillRect(obs,150,20,30);
 x.fillStyle='black';x.font='16px Arial';
 x.fillText('Score: '+score,10,20);
-if(obs<90&&obs>50&&y>100){alert('Game Over! Score '+score);obs=400;score=0}
+if(obs<90&&obs>40&&y>90){alert('Game Over! Score '+score);obs=400;score=0}
 },30);
 </script>
 </body>
