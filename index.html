@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meri Game</title></head>
+<body style="margin:0;text-align:center;background:#222">
+<canvas id="g" width="400" height="200" style="background:#87CEEB;width:100%"></canvas>
+<p style="color:white">Screen par tap karo, hero kudega</p>
+<script>
+let c=document.getElementById('g'),x=c.getContext('2d');
+let hero=new Image();hero.src='hero.png';
+let y=120,vy=0,obs=400,score=0;
+document.onclick=()=>{if(y==120)vy=-12};
+setInterval(()=>{
+vy+=1;y+=vy;if(y>120){y=120;vy=0}
+obs-=5;if(obs<0){obs=400;score++}
+x.clearRect(0,0,400,200);
+x.fillStyle='green';x.fillRect(0,180,400,20);
+if(hero.complete&&hero.naturalWidth)x.drawImage(hero,50,y,40,60);
+else{x.fillStyle='brown';x.fillRect(50,y,40,60)}
+x.fillStyle='red';x.fillRect(obs,150,20,30);
+x.fillStyle='black';x.font='16px Arial';
+x.fillText('Score: '+score,10,20);
+if(obs<90&&obs>50&&y>100){alert('Game Over! Score '+score);obs=400;score=0}
+},30);
+</script>
+</body>
+</html>
